@@ -85,52 +85,34 @@ Step 6: Verify the output
 # Output
 ##  Python code
 ```
-from machine import Pin
-from time import sleep
+import RPi.GPIO as GPIO
+import time
 
-red = Pin(15, Pin.OUT)
-yellow = Pin(14, Pin.OUT)
-green = Pin(13, Pin.OUT)
+GPIO.setmode(GPIO.BCM)
 
-button = Pin(16, Pin.IN, Pin.PULL_UP)
+red = 17
+yellow = 27
+green = 22
 
-red.on()
-yellow.off()
-green.off()
+GPIO.setup(red, GPIO.OUT)
+GPIO.setup(yellow, GPIO.OUT)
+GPIO.setup(green, GPIO.OUT)
 
 while True:
-    if button.value() == 0:
-        sleep(0.05)
+    GPIO.output(red, 1)
+    GPIO.output(yellow, 0)
+    GPIO.output(green, 0)
+    time.sleep(5)
 
-        if button.value() == 0:
-            # Red signal - STOP
-            red.on()
-            yellow.off()
-            green.off()
-            sleep(5)
+    GPIO.output(red, 0)
+    GPIO.output(yellow, 0)
+    GPIO.output(green, 1)
+    time.sleep(5)
 
-            # Green signal - GO
-            red.off()
-            yellow.off()
-            green.on()
-            sleep(5)
-
-            # Yellow signal - WAIT
-            red.off()
-            yellow.on()
-            green.off()
-            sleep(2)
-
-            # Return to initial condition
-            red.on()
-            yellow.off()
-            green.off()
-
-            # Wait until button is released
-            while button.value() == 0:
-                sleep(0.1)
-
-    sleep(0.1)
+    GPIO.output(red, 0)
+    GPIO.output(yellow, 1)
+    GPIO.output(green, 0)
+    time.sleep(2)
 
 ```
 ##  Circuit Connection
