@@ -1,6 +1,6 @@
 # EXPERIMENT 01 - Simulation of a Button-Controlled Traffic Signal System Using Raspberry Pi
 
-## Name: VIGNESH V
+## Name: VIGNESH V 
 
 ## Reg No: 212223110062
 
@@ -85,50 +85,61 @@ Step 6: Verify the output
 # Output
 ##  Python code
 ```
+from machine import Pin
+from time import sleep
 
-import RPi.GPIO as GPIO
-import time
+red = Pin(15, Pin.OUT)
+yellow = Pin(14, Pin.OUT)
+green = Pin(13, Pin.OUT)
 
-GPIO.setmode(GPIO.BCM)
+button = Pin(16, Pin.IN, Pin.PULL_UP)
 
-red = 17
-yellow = 27
-green = 22
-
-GPIO.setup(red, GPIO.OUT)
-GPIO.setup(yellow, GPIO.OUT)
-GPIO.setup(green, GPIO.OUT)
+red.on()
+yellow.off()
+green.off()
 
 while True:
-    GPIO.output(red, 1)
-    GPIO.output(yellow, 0)
-    GPIO.output(green, 0)
-    time.sleep(5)
+    if button.value() == 0:
+        sleep(0.05)
 
-    GPIO.output(red, 0)
-    GPIO.output(yellow, 0)
-    GPIO.output(green, 1)
-    time.sleep(5)
+        if button.value() == 0:
+            # Red signal - STOP
+            red.on()
+            yellow.off()
+            green.off()
+            sleep(5)
 
-    GPIO.output(red, 0)
-    GPIO.output(yellow, 1)
-    GPIO.output(green, 0)
-    time.sleep(2)
+            # Green signal - GO
+            red.off()
+            yellow.off()
+            green.on()
+            sleep(5)
+
+            # Yellow signal - WAIT
+            red.off()
+            yellow.on()
+            green.off()
+            sleep(2)
+
+            # Return to initial condition
+            red.on()
+            yellow.off()
+            green.off()
+
+            # Wait until button is released
+            while button.value() == 0:
+                sleep(0.1)
+
+    sleep(0.1)
 
 ```
 ##  Circuit Connection
-* <img width="895" height="615" alt="image" src="https://github.com/user-attachments/assets/4a43e468-0269-4e06-97dd-1b9b9b2f04f8" />
+<img width="841" height="543" alt="image" src="https://github.com/user-attachments/assets/0aa3840e-288e-47c3-91f6-6138f0879a15" />
 
 ## Code Execution Output
-<img width="864" height="1152" alt="WhatsApp Image 2026-12-07 at 2 27 09 PM (1)" src="https://github.com/user-attachments/assets/5b22e530-9e29-48f3-903b-633689e8498b" />
-<img width="864" height="1152" alt="WhatsApp Image 2026-12-07 at 2 27 09 PM" src="https://github.com/user-attachments/assets/a44553cd-8d60-4f89-a3ce-0b8bd82516c5" />
-<img width="3119" height="4160" alt="WhatsApp Image 2026-12-07 at 2 27 16 PM" src="https://github.com/user-attachments/assets/e53df662-726a-4f1c-a0a1-209ba3e67586" />
-
-
-
-
-
-
+<img width="832" height="476" alt="image" src="https://github.com/user-attachments/assets/a717c400-5d8f-465d-8e48-f25864ff2477" />
+<img width="848" height="483" alt="image" src="https://github.com/user-attachments/assets/9ea6bdd9-a1b1-47a7-9137-4408d46a6f76" />
+<img width="802" height="485" alt="image" src="https://github.com/user-attachments/assets/0d72fe34-828e-4aa2-8a92-17f7d581a252" />
 
 # Result
 The button-controlled traffic signal system was designed and simulated successfully using Raspberry Pi. The push button was used to trigger the traffic signal sequence, and the Red, Yellow, and Green LEDs operated according to the programmed logic.
